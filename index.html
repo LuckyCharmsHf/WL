@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Charms Sprachinstitut</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#04020d;
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top left, rgba(130,0,255,.25), transparent 35%),
+radial-gradient(circle at bottom right, rgba(0,102,255,.20), transparent 35%),
+url('https://www.transparenttextures.com/patterns/stardust.png');
+z-index:-1;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.55);
+backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(255,255,255,.08);
+z-index:999;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.logo img{
+width:78px;
+height:78px;
+border-radius:50%;
+object-fit:cover;
+box-shadow:0 0 35px rgba(255,215,0,.4);
+}
+
+.logo h1{
+font-family:'Cinzel',serif;
+font-size:2.7rem;
+background:linear-gradient(to right,#ffd700,#d8b4ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.logo p{
+font-size:.95rem;
+color:#d6b3ff;
+font-style:italic;
+}
+
+nav{
+display:flex;
+gap:30px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:.3s;
+position:relative;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-6px;
+width:0;
+height:2px;
+background:#ffd700;
+transition:.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+nav a:hover{
+color:#ffd700;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:170px 7% 100px;
+gap:70px;
+flex-wrap:wrap;
+position:relative;
+}
+
+.hero-text{
+flex:1;
+min-width:320px;
+}
+
+.badge{
+display:inline-block;
+padding:12px 22px;
+border:1px solid rgba(255,215,0,.3);
+border-radius:100px;
+background:rgba(255,215,0,.08);
+color:#ffd700;
+margin-bottom:30px;
+}
+
+.hero-text h2{
+font-family:'Cinzel',serif;
+font-size:5rem;
+line-height:1.1;
+margin-bottom:30px;
+}
+
+.hero-text h2 span{
+background:linear-gradient(to right,#d6b3ff,#ffd700);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+font-size:1.2rem;
+line-height:1.9;
+color:#d8d8d8;
+margin-bottom:25px;
+max-width:720px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:35px;
+}
+
+.btn{
+padding:18px 34px;
+border-radius:18px;
+text-decoration:none;
+font-weight:700;
+transition:.35s;
+display:inline-block;
+}
+
+.primary{
+background:linear-gradient(135deg,#ffd700,#b366ff);
+color:black;
+box-shadow:0 0 35px rgba(179,102,255,.35);
+}
+
+.secondary{
+border:1px solid rgba(255,255,255,.15);
+background:rgba(255,255,255,.05);
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-4px) scale(1.03);
+}
+
+.hero-image{
+flex:1;
+display:flex;
+justify-content:center;
+min-width:300px;
+position:relative;
+}
+
+.hero-image::before{
+content:'';
+position:absolute;
+width:450px;
+height:450px;
+background:radial-gradient(circle, rgba(179,102,255,.35), transparent 70%);
+filter:blur(50px);
+}
+
+.hero-image img{
+position:relative;
+width:100%;
+max-width:540px;
+border-radius:40px;
+border:1px solid rgba(255,255,255,.12);
+box-shadow:0 0 70px rgba(179,102,255,.4);
+}
+
+section{
+padding:110px 7%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h3{
+font-family:'Cinzel',serif;
+font-size:3.3rem;
+margin-bottom:15px;
+background:linear-gradient(to right,#ffd700,#d6b3ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.section-title p{
+font-size:1.1rem;
+color:#cfcfcf;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+border-radius:32px;
+padding:35px;
+backdrop-filter:blur(14px);
+transition:.35s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:'';
+position:absolute;
+top:-100px;
+right:-100px;
+width:220px;
+height:220px;
+background:radial-gradient(circle, rgba(255,215,0,.15), transparent 70%);
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:rgba(255,215,0,.3);
+}
+
+.card h4{
+font-size:1.7rem;
+margin-bottom:15px;
+color:#ffd700;
+}
+
+.card p{
+line-height:1.8;
+color:#d7d7d7;
+}
+
+.languages{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:18px;
+margin-top:40px;
+}
+
+.languages span{
+padding:12px 22px;
+background:rgba(255,255,255,.05);
+border-radius:100px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.price{
+font-size:2.3rem;
+font-weight:800;
+margin:20px 0;
+color:#ffd700;
+}
+
+.teacher{
+text-align:center;
+}
+
+.teacher .icon{
+width:80px;
+height:80px;
+margin:auto;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#ffd700,#b366ff);
+color:black;
+font-weight:900;
+font-size:2rem;
+margin-bottom:20px;
+}
+
+.review{
+position:relative;
+}
+
+.review::before{
+content:'“';
+position:absolute;
+top:10px;
+left:20px;
+font-size:6rem;
+opacity:.12;
+color:#ffd700;
+font-family:serif;
+}
+
+.contact{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+}
+
+.contact-box{
+background:rgba(255,255,255,.05);
+padding:40px;
+border-radius:35px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.contact-box h4{
+font-size:2rem;
+margin-bottom:20px;
+color:#ffd700;
+}
+
+.contact-box p{
+margin:15px 0;
+line-height:1.8;
+color:#ddd;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+input,select,textarea{
+padding:18px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,.08);
+background:rgba(255,255,255,.05);
+color:white;
+font-size:1rem;
+outline:none;
+}
+
+footer{
+padding:45px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.08);
+background:rgba(0,0,0,.5);
+color:#bbb;
+}
+
+@media(max-width:980px){
+
+header{
+flex-direction:column;
+gap:20px;
+}
+
+nav{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero-text h2{
+font-size:3.5rem;
+}
+
+.contact{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.hero-text h2{
+font-size:2.7rem;
+}
+
+.logo h1{
+font-size:1.8rem;
+}
+
+section{
+padding:90px 6%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<img src="logo.png" alt="Lucky Charms">
+<div>
+<h1>Lucky Charms</h1>
+<p>„Wissen ist wie der Kosmos“</p>
+</div>
+</div>
+
+<nav>
+<a href="#about">Institut</a>
+<a href="#courses">Kurse</a>
+<a href="#teachers">Lehrkräfte</a>
+<a href="#reviews">Erfahrungen</a>
+<a href="#contact">Kontakt</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<div class="badge">✦ Premium Sprachinstitut im Kosmos-Design</div>
+
+<h2>Sprich frei.<br><span>Denke grenzenlos.</span></h2>
+
+<p>
+Das Lucky Charms Sprachinstitut ist nicht nur eine Sprachschule,
+sondern ein Ort, an dem du endlich anfängst,
+wirklich zu sprechen, anstatt dich nur mit Grammatikregeln herumzuschlagen.
+</p>
+
+<p>
+Hier gibt es keine langweiligen Unterrichtsstunden – sondern lebendige Kommunikation,
+aktuelle Themen und Lehrkräfte, die dich begeistern und dich zu einem selbstbewussten Sprachniveau führen.
+</p>
+
+<div class="hero-buttons">
+<a href="#contact" class="btn primary">Jetzt anmelden</a>
+<a href="#courses" class="btn secondary">Unsere Kurse</a>
+</div>
+
+</div>
+
+<div class="hero-image">
+<img src="logo.png" alt="Lucky Charms Logo">
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="section-title">
+<h3>Das Institut</h3>
+<p>Moderne Sprachbildung mit kosmischer Atmosphäre</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h4>Kinder Kurse</h4>
+<p>Motivierende Sprachkurse ab 12 Jahren mit moderner Lernmethodik und lebendiger Kommunikation.</p>
+</div>
+
+<div class="card">
+<h4>Jugendliche Kurse</h4>
+<p>Praxisorientierter Unterricht für Jugendliche mit Fokus auf echtes Sprechen und Selbstvertrauen.</p>
+</div>
+
+<div class="card">
+<h4>Erwachsene Kurse</h4>
+<p>Effektive Programme für Beruf, Alltag oder Umzug mit professioneller Unterstützung.</p>
+</div>
+
+<div class="card">
+<h4>Intensivkurse</h4>
+<p>Schneller Sprachfortschritt in nur 3 Monaten mit intensiven Lernmodulen.</p>
+</div>
+
+<div class="card">
+<h4>Präsenz Kurse</h4>
+<p>Direkter Unterricht vor Ort in einer modernen und inspirierenden Atmosphäre.</p>
+</div>
+
+<div class="card">
+<h4>Online-Kurse</h4>
+<p>Flexibles Lernen von überall mit digitalem Unterricht und Live-Kommunikation.</p>
+</div>
+
+</div>
+
+<div class="languages">
+<span>Deutsch</span>
+<span>Englisch</span>
+<span>Spanisch</span>
+<span>Japanisch</span>
+<span>Russisch</span>
+<span>Koreanisch</span>
+<span>Chinesisch</span>
+</div>
+
+</section>
+
+<section id="courses">
+
+<div class="section-title">
+<h3>Preise & Kurse</h3>
+<p>Professionelle Sprachkurse für jede Altersgruppe</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h4>Kinder Kurse</h4>
+<p>Von 12 Jahre</p>
+<div class="price">150€</div>
+<p>1 Modul = 6 Monat</p>
+<br>
+<p><strong>Intensivkurs:</strong> 75€</p>
+<p><strong>Einzelunterricht:</strong> 10€ pro Stunde</p>
+</div>
+
+<div class="card">
+<h4>Jugendliche Kurse</h4>
+<p>Von 17 Jahre</p>
+<div class="price">250€</div>
+<p>1 Modul = 6 Monat</p>
+<br>
+<p><strong>Intensivkurs:</strong> 125€</p>
+<p><strong>Einzelunterricht:</strong> 20€ pro Stunde</p>
+</div>
+
+<div class="card">
+<h4>Erwachsene Kurse</h4>
+<p>Von 25 Jahre</p>
+<div class="price">300€</div>
+<p>1 Modul = 6 Monat</p>
+<br>
+<p><strong>Intensivkurs:</strong> 150€</p>
+<p><strong>Einzelunterricht:</strong> 30€ pro Stunde</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="teachers">
+
+<div class="section-title">
+<h3>Lehrkräfte</h3>
+<p>Inspirierende Dozenten und moderne Unterrichtsmethoden</p>
+</div>
+
+<div class="grid">
+
+<div class="card teacher">
+<div class="icon">D</div>
+<h4>Deutsch</h4>
+<p>Herr Merz</p>
+</div>
+
+<div class="card teacher">
+<div class="icon">E</div>
+<h4>Englisch</h4>
+<p>Herr Donaldson</p>
+</div>
+
+<div class="card teacher">
+<div class="icon">S</div>
+<h4>Spanisch</h4>
+<p>Frau Munoz</p>
+</div>
+
+<div class="card teacher">
+<div class="icon">J</div>
+<h4>Japanisch</h4>
+<p>Herr Wu</p>
+</div>
+
+<div class="card teacher">
+<div class="icon">R</div>
+<h4>Russisch</h4>
+<p>Herr Wolkow</p>
+</div>
+
+<div class="card teacher">
+<div class="icon">K</div>
+<h4>Koreanisch & Chinesisch</h4>
+<p>Herr Wu</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="reviews">
+
+<div class="section-title">
+<h3>Erfahrungen</h3>
+<p>Was unsere Absolventen über Lucky Charms sagen</p>
+</div>
+
+<div class="grid">
+
+<div class="card review">
+<p>
+Am Anfang hatte ich Angst, einen einzigen Satz ohne Fehler zu sagen.
+Jetzt spreche ich schnell, selbstbewusst und streite mich manchmal sogar mit Muttersprachlern.
+</p>
+<br>
+<h4>Justin Bieber</h4>
+</div>
+
+<div class="card review">
+<p>
+Das Ausbildungsniveau ist so hoch, dass ich mich bei Vorstellungsgesprächen wie ein Gott unter Sterblichen fühle.
+</p>
+<br>
+<h4>Evelone192</h4>
+</div>
+
+<div class="card review">
+<p>
+Besonderer Respekt für den Umgang mit den Leuten — alles ist modern aufgebaut und sehr verständlich.
+</p>
+<br>
+<h4>Cristiano Ronaldo</h4>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="section-title">
+<h3>Kontakt</h3>
+<p>Beginne deine Sprachreise mit Lucky Charms</p>
+</div>
+
+<div class="contact">
+
+<div class="contact-box">
+
+<h4>Kontaktinformationen</h4>
+
+<p><strong>Adresse:</strong><br>
+Henfortstr. 93, 95993 Bayreuth, Deutschland</p>
+
+<p><strong>Telefon:</strong><br>
+15111219064</p>
+
+<p><strong>E-Mail:</strong><br>
+luckycharmshf@gmail.com</p>
+
+</div>
+
+<div class="contact-box">
+
+<h4>Verwaltung</h4>
+
+<p><strong>Chef:</strong> Yaroslav Shapoval</p>
+<p><strong>Marketing:</strong> Mykyta Nikolaievskyi</p>
+<p><strong>Finanzen:</strong> Yevhenii Prodan</p>
+<p><strong>Sekretär:</strong> Daniil Osovets</p>
+
+<br><br>
+
+<form>
+
+<input type="text" placeholder="Dein Name">
+<input type="email" placeholder="E-Mail">
+<select>
+<option>Deutsch</option>
+<option>Englisch</option>
+<option>Spanisch</option>
+<option>Japanisch</option>
+<option>Russisch</option>
+<option>Koreanisch</option>
+<option>Chinesisch</option>
+</select>
+
+<textarea rows="5" placeholder="Deine Nachricht"></textarea>
+
+<button class="btn primary" type="submit">Anfrage senden</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2025 Lucky Charms Sprachinstitut — Wissen ist wie der Kosmos
+</footer>
+
+</body>
+</html>
